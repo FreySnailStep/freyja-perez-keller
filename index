@@ -1,611 +1,371 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Freyja Pérez Keller · SnailStep</title>
-  <meta name="description" content="Landing profesional de Freyja Pérez Keller: CEO y fundadora de SnailStep, criminóloga y Embajadora del Pacto Europeo por el Clima." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Freyja Pérez Keller · SnailStep</title>
+<meta name="description" content="Landing profesional de Freyja Pérez Keller: CEO & Fundadora de SnailStep, criminóloga urbana y EU Climate Pact Ambassador." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#01534f;
+  --green-soft:#edf6f3;
+  --orange:#ff8a3d;
+  --ink:#18201e;
+  --muted:#68736f;
+  --line:#dfe7e3;
+  --paper:#f7f6f1;
+  --white:#ffffff;
+  --max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Fira Sans",Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;font-size:16px}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.container{width:min(var(--max),calc(100% - 40px));margin:0 auto}
 
-  <style>
-    :root{
-      --green:#01534f;
-      --green-2:#0d6a62;
-      --green-soft:#edf6f3;
-      --orange:#ff8a3d;
-      --ink:#17211f;
-      --muted:#68736f;
-      --line:#dfe7e3;
-      --paper:#f7f6f1;
-      --white:#ffffff;
-      --max:1120px;
-    }
+/* NAV */
+.nav{position:sticky;top:0;z-index:10;background:rgba(247,246,241,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-inner{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-weight:800;color:var(--green);letter-spacing:-.02em}
+.brand span{display:block;font-size:12px;font-weight:500;color:var(--muted);letter-spacing:.04em;margin-top:2px}
+.nav-links{display:flex;gap:22px;align-items:center;font-size:14px;color:var(--muted);font-weight:600}
+.nav-links a:hover{color:var(--green)}
+.nav-cta{border:1px solid var(--green);padding:10px 16px;border-radius:999px;color:var(--green)}
+.nav-cta:hover{background:var(--green);color:#fff!important}
 
-    *{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
-    body{
-      font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
-      background:var(--paper);
-      color:var(--ink);
-      line-height:1.6;
-      font-size:16px;
-      -webkit-font-smoothing:antialiased;
-    }
-    a{color:inherit;text-decoration:none}
-    img{max-width:100%;display:block}
+/* COMMON */
+section{padding:86px 0;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--green);margin-bottom:14px}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.05}
+h1{font-size:clamp(42px,7vw,78px);max-width:920px;font-weight:800}
+h2{font-size:clamp(34px,5vw,56px);font-weight:800;max-width:850px;margin-bottom:20px}
+h3{font-size:24px;font-weight:750;margin-bottom:10px}
+p.lead{font-size:clamp(19px,2.2vw,24px);color:var(--muted);max-width:760px;margin-top:24px;line-height:1.5}
+.text{color:var(--muted);max-width:760px}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:14px 20px;font-weight:700;border:1px solid transparent;transition:.2s ease}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:#017a72;transform:translateY(-1px)}
+.btn-secondary{background:#fff;color:var(--green);border-color:var(--line)}
+.btn-secondary:hover{border-color:var(--green);transform:translateY(-1px)}
 
-    .nav{
-      position:sticky;
-      top:0;
-      z-index:50;
-      background:rgba(247,246,241,.94);
-      border-bottom:1px solid var(--line);
-      backdrop-filter:blur(16px);
-    }
-    .nav-inner{
-      max-width:var(--max);
-      margin:auto;
-      padding:18px 24px;
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:24px;
-    }
-    .brand{
-      display:flex;
-      flex-direction:column;
-      line-height:1.15;
-      font-weight:800;
-      letter-spacing:-.02em;
-    }
-    .brand span{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:.02em}
-    .nav-links{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-    .nav-links a{
-      font-family:"Fira Sans",Arial,sans-serif;
-      font-size:13px;
-      color:var(--muted);
-      font-weight:600;
-    }
-    .nav-links a:hover{color:var(--green)}
-    .nav-cta{
-      padding:10px 15px;
-      border:1px solid var(--green);
-      color:var(--green)!important;
-      border-radius:999px;
-    }
+/* HERO */
+.hero{padding:88px 0 72px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:end}
+.hero-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px}
+.hero-card-title{font-size:13px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:18px}
+.stat{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-top:1px solid var(--line)}
+.stat strong{font-size:28px;color:var(--green);line-height:1}
+.stat span{font-size:13px;color:var(--muted);text-align:right}
 
-    section{padding:88px 24px}
-    .wrap{max-width:var(--max);margin:auto}
-    .kicker{
-      font-family:"Fira Sans",Arial,sans-serif;
-      color:var(--green);
-      font-weight:800;
-      text-transform:uppercase;
-      letter-spacing:.12em;
-      font-size:12px;
-      margin-bottom:16px;
-    }
-    h1,h2,h3{letter-spacing:-.04em;line-height:1.05}
-    h1{font-size:clamp(44px,7vw,82px);max-width:900px;margin-bottom:24px}
-    h2{font-size:clamp(34px,5vw,58px);max-width:900px;margin-bottom:24px}
-    h3{font-size:24px;margin-bottom:12px}
-    p{color:var(--muted)}
-    .lead{font-size:20px;max-width:780px;color:#3e4945;line-height:1.55}
+/* GRID */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:start}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;min-height:190px}
+.card small{display:block;color:var(--green);font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;font-size:11px}
+.card p{color:var(--muted);font-size:15px}
+.profile-cards .card{border-top:4px solid var(--green)}
 
-    .hero{
-      padding-top:76px;
-      min-height:calc(100vh - 72px);
-      display:flex;
-      align-items:center;
-    }
-    .hero-grid{
-      display:grid;
-      grid-template-columns:1.2fr .8fr;
-      gap:56px;
-      align-items:center;
-    }
-    .badges{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 0}
-    .badge{
-      border:1px solid var(--line);
-      background:var(--white);
-      padding:9px 12px;
-      border-radius:999px;
-      font-family:"Fira Sans",Arial,sans-serif;
-      color:#33413d;
-      font-size:13px;
-      font-weight:700;
-    }
-    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
-    .btn{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      gap:8px;
-      padding:13px 18px;
-      border-radius:999px;
-      font-weight:800;
-      font-family:"Fira Sans",Arial,sans-serif;
-      border:1px solid var(--green);
-      transition:.18s ease;
-    }
-    .btn.primary{background:var(--green);color:#fff}
-    .btn.secondary{background:transparent;color:var(--green)}
-    .btn:hover{transform:translateY(-2px)}
 
-    .portrait-card{
-      background:var(--white);
-      border:1px solid var(--line);
-      border-radius:28px;
-      padding:22px;
-      box-shadow:0 26px 70px rgba(1,83,79,.08);
-    }
-    .portrait{
-      aspect-ratio:1/1;
-      border-radius:24px;
-      overflow:hidden;
-      background:var(--green-soft);
-      border:1px solid var(--line);
-    }
-    .portrait img{
-      width:100%;
-      height:100%;
-      object-fit:cover;
-    }
-    .portrait-caption{
-      padding:18px 2px 4px;
-      font-size:14px;
-      color:var(--muted);
-    }
-    .portrait-caption strong{display:block;color:var(--ink);font-size:18px;margin-bottom:2px}
+/* ARTICLES & PUBLICATIONS */
+.resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.resource-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;min-height:245px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;transition:.2s ease}
+.resource-card:hover{transform:translateY(-2px);box-shadow:0 14px 35px rgba(1,83,79,.08);border-color:rgba(1,83,79,.28)}
+.featured-resource{border-color:rgba(1,83,79,.35);background:linear-gradient(180deg,#ffffff,#f2faf7)}
+.resource-card small{display:block;color:var(--green);font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;font-size:11px}
+.resource-card h3{font-size:22px;margin-bottom:10px}
+.resource-card p{color:var(--muted);font-size:15px}
+.resource-meta{font-size:13px;color:var(--muted);margin-top:10px}
+.resource-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.resource-link{display:inline-flex;width:max-content;color:var(--green);font-weight:800;font-size:14px;border-bottom:1px solid currentColor;padding-bottom:2px}
+.resource-link.primary-download{background:var(--green);color:#fff;border:1px solid var(--green);border-radius:999px;padding:10px 16px;text-decoration:none}
+.resource-link.primary-download:hover{background:#003f3c;color:#fff;border-color:#003f3c}
+.resource-link.secondary-link{color:var(--muted)}
+.featured-publication{background:var(--green);color:#fff;border-radius:24px;padding:34px;margin-top:32px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start}
+.featured-publication .kicker{color:#b7fff6;margin-bottom:12px}
+.featured-publication h3{font-size:clamp(28px,4vw,42px);margin-bottom:14px}
+.featured-publication p{color:rgba(255,255,255,.82)}
+.featured-publication a{color:#fff;border-bottom:1px solid rgba(255,255,255,.7);font-weight:800}
+.featured-list{display:grid;gap:14px}
+.featured-item{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:16px}
+.featured-item strong{display:block;font-size:24px;line-height:1;color:#fff;margin-bottom:5px}
+.featured-item span{font-size:13px;color:rgba(255,255,255,.72)}
 
-    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
-    .card{
-      background:var(--white);
-      border:1px solid var(--line);
-      border-radius:22px;
-      padding:26px;
-    }
-    .card p{font-size:15px}
-    .card small{
-      display:block;
-      font-family:"Fira Sans",Arial,sans-serif;
-      color:var(--green);
-      text-transform:uppercase;
-      letter-spacing:.1em;
-      font-weight:800;
-      margin-bottom:12px;
-    }
+/* GALLERY */
+.gallery-intro{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:28px}
+.gallery-intro p{max-width:520px;color:var(--muted)}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gallery-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s ease}
+.gallery-card:hover{transform:translateY(-3px);box-shadow:0 14px 35px rgba(1,83,79,.08)}
+.photo-frame{height:230px;background:linear-gradient(135deg,#f4f3ee,#e6efeb);position:relative;overflow:hidden;display:grid;place-items:center;color:var(--green);font-weight:800;text-align:center;padding:20px}
+.photo-frame img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.photo-frame img:not([src]),.photo-frame img[src=""]{display:none}
+.photo-fallback{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.gallery-body{padding:22px}
+.gallery-body span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--green);font-weight:800;margin-bottom:8px}
+.gallery-body h3{font-size:21px;margin-bottom:8px}
+.gallery-body p{font-size:14px;color:var(--muted);margin-bottom:14px}
+.gallery-body a{font-size:14px;color:var(--green);font-weight:700;border-bottom:1px solid currentColor}
+.note{margin-top:18px;font-size:14px;color:var(--muted);background:var(--green-soft);border:1px solid var(--line);border-radius:16px;padding:18px}
 
-    .split{
-      display:grid;
-      grid-template-columns:.9fr 1.1fr;
-      gap:54px;
-      align-items:start;
-    }
-    .quote-box{
-      background:var(--green);
-      color:#fff;
-      border-radius:28px;
-      padding:34px;
-      position:sticky;
-      top:110px;
-    }
-    .quote-box p{color:rgba(255,255,255,.86);font-size:20px;line-height:1.45}
-    .quote-box strong{color:#fff}
+/* CONTACT */
+.contact-box{background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.socials{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.social{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;color:var(--ink);font-weight:700}
+.social span{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-top:2px}
+.social:hover{border-color:var(--green);color:var(--green)}
+form{display:grid;gap:12px}
+input,textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:14px 15px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:132px;resize:vertical}
+.form-note{font-size:13px;color:var(--muted);margin-top:10px}
+.footer{padding:30px 0;color:var(--muted);font-size:13px}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
-    .soft{background:var(--green-soft)}
-    .white{background:var(--white)}
-
-    .list{display:grid;gap:14px;margin-top:24px}
-    .list-item{
-      display:flex;
-      gap:14px;
-      align-items:flex-start;
-      padding:18px 0;
-      border-bottom:1px solid var(--line);
-    }
-    .dot{width:10px;height:10px;border-radius:99px;background:var(--orange);margin-top:8px;flex:none}
-    .list-item strong{display:block;margin-bottom:4px}
-
-    .article-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:34px}
-    .article{
-      background:var(--white);
-      border:1px solid var(--line);
-      border-radius:22px;
-      padding:24px;
-      display:flex;
-      flex-direction:column;
-      min-height:250px;
-    }
-    .article .meta{
-      font-family:"Fira Sans",Arial,sans-serif;
-      font-size:12px;
-      color:var(--green);
-      font-weight:800;
-      text-transform:uppercase;
-      letter-spacing:.09em;
-      margin-bottom:14px;
-    }
-    .article h3{font-size:24px;letter-spacing:-.03em}
-    .article p{font-size:15px;margin-bottom:18px}
-    .article a{margin-top:auto;color:var(--green);font-weight:800;font-family:"Fira Sans",Arial,sans-serif}
-
-    .publication{
-      display:grid;
-      grid-template-columns:1.1fr .9fr;
-      gap:26px;
-      margin-top:34px;
-      align-items:stretch;
-    }
-    .pub-main{
-      background:var(--green);
-      color:#fff;
-      border-radius:28px;
-      padding:34px;
-    }
-    .pub-main p{color:rgba(255,255,255,.84)}
-    .pub-main h3{font-size:34px;color:#fff}
-    .pub-meta{
-      display:grid;
-      gap:14px;
-    }
-    .metric{
-      background:var(--white);
-      border:1px solid var(--line);
-      border-radius:22px;
-      padding:24px;
-    }
-    .metric b{display:block;font-size:30px;line-height:1;color:var(--green);margin-bottom:8px}
-
-    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
-    .gallery-card{
-      background:var(--white);
-      border:1px solid var(--line);
-      border-radius:22px;
-      overflow:hidden;
-    }
-    .gallery-img{
-      min-height:180px;
-      background:linear-gradient(135deg,#e8f3ef,#fff5ed);
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      color:var(--green);
-      font-family:"Fira Sans",Arial,sans-serif;
-      font-weight:800;
-      text-transform:uppercase;
-      letter-spacing:.1em;
-      font-size:12px;
-      text-align:center;
-      padding:22px;
-    }
-    .gallery-card div:not(.gallery-img){padding:22px}
-    .gallery-card h3{font-size:22px}
-
-    .contact-grid{
-      display:grid;
-      grid-template-columns:.9fr 1.1fr;
-      gap:28px;
-      align-items:start;
-      margin-top:34px;
-    }
-    .contact-card{
-      background:var(--green);
-      color:#fff;
-      border-radius:28px;
-      padding:32px;
-    }
-    .contact-card p,.contact-card a{color:rgba(255,255,255,.86)}
-    .socials{display:grid;gap:12px;margin-top:24px}
-    .socials a{
-      border:1px solid rgba(255,255,255,.25);
-      padding:12px 14px;
-      border-radius:14px;
-      font-weight:700;
-    }
-    form{
-      background:var(--white);
-      border:1px solid var(--line);
-      border-radius:28px;
-      padding:28px;
-      display:grid;
-      gap:14px;
-    }
-    label{font-family:"Fira Sans",Arial,sans-serif;font-weight:800;font-size:13px;color:#3d4b47}
-    input,textarea{
-      width:100%;
-      border:1px solid var(--line);
-      border-radius:14px;
-      padding:13px 14px;
-      font:inherit;
-      background:#fbfbf8;
-    }
-    textarea{min-height:120px;resize:vertical}
-    button{
-      border:0;
-      cursor:pointer;
-      background:var(--green);
-      color:#fff;
-      border-radius:999px;
-      padding:14px 18px;
-      font-weight:800;
-      font-family:"Fira Sans",Arial,sans-serif;
-    }
-
-    footer{
-      padding:34px 24px;
-      border-top:1px solid var(--line);
-      color:var(--muted);
-      font-size:14px;
-    }
-    footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-
-    @media(max-width:900px){
-      .nav-inner{align-items:flex-start;flex-direction:column}
-      .nav-links{justify-content:flex-start}
-      .hero-grid,.split,.publication,.contact-grid{grid-template-columns:1fr}
-      .grid-3,.article-grid,.gallery{grid-template-columns:1fr}
-      .quote-box{position:static}
-      section{padding:64px 20px}
-      .hero{padding-top:54px}
-    }
-  </style>
+@media(max-width:900px){
+  .nav-inner{height:auto;padding:16px 0;align-items:flex-start;flex-direction:column}
+  .nav-links{flex-wrap:wrap;gap:12px 18px}
+  .hero-grid,.two-col,.contact-box{grid-template-columns:1fr;gap:30px}
+  .cards,.gallery-grid,.resource-grid{grid-template-columns:1fr}
+  section{padding:64px 0}
+  .gallery-intro{display:block}
+  .photo-frame{height:250px}
+  .socials{grid-template-columns:1fr}
+  .featured-publication{grid-template-columns:1fr}
+}
+</style>
 </head>
-
 <body>
-  <nav class="nav">
-    <div class="nav-inner">
-      <a class="brand" href="#inicio">Freyja Pérez Keller <span>CEO · Criminóloga · Embajadora del Pacto Europeo por el Clima</span></a>
-      <div class="nav-links">
-        <a href="#perfil">Perfil</a>
-        <a href="#snailstep">SnailStep</a>
-        <a href="#articulos">Artículos</a>
-        <a href="#publicaciones">Publicaciones</a>
-        <a href="#eventos">Eventos</a>
-        <a class="nav-cta" href="#contacto">Contacto</a>
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#inicio">Freyja Pérez Keller<span>CEO · SnailStep · Criminóloga · Pacto Climático UE</span></a>
+    <div class="nav-links">
+      <a href="#perfil">Perfil</a>
+      <a href="#vision">Visión</a>
+      <a href="#snailstep">SnailStep</a>
+      <a href="#articulos">Artículos</a>
+      <a href="#publicaciones">Publicaciones</a>
+      <a href="#galeria">Galería</a>
+      <a href="#contacto" class="nav-cta">Contacto</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="container hero-grid">
+    <div>
+      <div class="kicker">Media · Conferencias · Alianzas</div>
+      <h1>Movilidad activa, salud urbana y datos para tomar mejores decisiones.</h1>
+      <p class="lead">Soy Freyja Pérez Keller, CEO y fundadora de SnailStep, criminóloga y Embajadora del Pacto Europeo por el Clima. Trabajo en la intersección entre caminabilidad, bienestar, seguridad urbana, tecnología, clima y transformación social.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#contacto">Contactar</a>
+        <a class="btn btn-secondary" href="#galeria">Ver eventos</a>
       </div>
     </div>
-  </nav>
+    <aside class="hero-card">
+      <div class="hero-card-title">Áreas de trabajo</div>
+      <div class="stat"><strong>01</strong><span>CEO & fundadora de SnailStep</span></div>
+      <div class="stat"><strong>02</strong><span>Criminóloga: seguridad urbana, percepción y conducta en el espacio público</span></div>
+      <div class="stat"><strong>03</strong><span>Embajadora del Pacto Europeo por el Clima: movilidad activa, salud y sostenibilidad</span></div>
+    </aside>
+  </div>
+</header>
 
-  <main>
-    <section class="hero" id="inicio">
-      <div class="wrap hero-grid">
-        <div>
-          <div class="kicker">Ciudad · salud · clima · seguridad urbana · datos</div>
-          <h1>Movilidad activa, salud urbana y datos para tomar mejores decisiones.</h1>
-          <p class="lead">Soy Freyja Pérez Keller, CEO y fundadora de SnailStep, criminóloga y Embajadora del Pacto Europeo por el Clima. Trabajo en la intersección entre caminabilidad, bienestar, justicia urbana, acción climática y tecnología aplicada a la ciudad.</p>
-          <div class="badges">
-            <span class="badge">CEO & Fundadora · SnailStep</span>
-            <span class="badge">Criminóloga</span>
-            <span class="badge">Embajadora del Pacto Europeo por el Clima</span>
-            <span class="badge">Movilidad activa basada en datos</span>
-          </div>
-          <div class="hero-actions">
-            <a class="btn primary" href="#contacto">Contactar</a>
-            <a class="btn secondary" href="https://www.snailstep.io" target="_blank" rel="noopener">Ver SnailStep</a>
-          </div>
-        </div>
-
-        <aside class="portrait-card" aria-label="Foto de Freyja Pérez Keller">
-          <div class="portrait">
-            <!-- Para GitHub: sube la imagen a assets/freyja-perez.png y cambia esta ruta por: assets/freyja-perez.png -->
-            <img src="sandbox:/mnt/data/Freyja-Perez.png" alt="Freyja Pérez Keller" />
-          </div>
-          <div class="portrait-caption">
-            <strong>Freyja Pérez Keller</strong>
-            CEO de SnailStep · Criminóloga · EU Climate Pact Ambassador
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <section class="white" id="perfil">
-      <div class="wrap split">
-        <div class="quote-box">
-          <p><strong>La ciudad también se mide desde lo que las personas sienten, evitan, recorren y necesitan.</strong><br><br>Mi trabajo une criminología, movilidad activa, salud urbana, clima y datos para ayudar a que las ciudades dejen de planificar a ciegas.</p>
-        </div>
-        <div>
-          <div class="kicker">Perfil profesional</div>
-          <h2>Una mirada multidisciplinar sobre ciudad, salud, clima y seguridad urbana.</h2>
-          <p class="lead">Mi trayectoria conecta el análisis del comportamiento humano con la tecnología y la planificación urbana. Desde SnailStep impulso una lectura de la ciudad que no reduce la movilidad a tráfico, sino que entiende el caminar como una infraestructura de salud, equidad, seguridad y sostenibilidad.</p>
-
-          <div class="grid-3">
-            <article class="card">
-              <small>01</small>
-              <h3>SnailStep</h3>
-              <p>Startup de impacto social que convierte la movilidad peatonal en inteligencia urbana para municipios, empresas y territorios.</p>
-            </article>
-            <article class="card">
-              <small>02</small>
-              <h3>Criminología urbana</h3>
-              <p>Lectura de la ciudad desde la percepción de seguridad, la vulnerabilidad, el miedo, el género, la accesibilidad y el uso real del espacio público.</p>
-            </article>
-            <article class="card">
-              <small>03</small>
-              <h3>Pacto Europeo por el Clima</h3>
-              <p>Embajadora del Pacto Europeo por el Clima, con una visión centrada en adaptación, prevención, salud urbana y acción climática cotidiana.</p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="snailstep">
-      <div class="wrap">
-        <div class="kicker">SnailStep</div>
-        <h2>Una startup de impacto social que convierte pasos en inteligencia urbana.</h2>
-        <p class="lead">SnailStep no es solo una app. Es una solución de activación ciudadana, datos urbanos y cocreación territorial que ayuda a entender cómo se mueve realmente la ciudadanía y qué necesita para caminar más, mejor y de forma más segura.</p>
-
-        <div class="grid-3">
-          <article class="card">
-            <small>Producto</small>
-            <h3>App de activación</h3>
-            <p>Gamificación, retos, beneficios y motivación para promover movilidad activa y hábitos saludables.</p>
-          </article>
-          <article class="card">
-            <small>Datos</small>
-            <h3>Inteligencia urbana</h3>
-            <p>Indicadores de caminabilidad, actividad, flujos peatonales, salud urbana, CO₂ evitado y comportamiento territorial.</p>
-          </article>
-          <article class="card">
-            <small>Territorio</small>
-            <h3>StepLabs</h3>
-            <p>Laboratorios de cocreación ciudadana para incorporar percepción, barreras, deseos y microproyectos urbanos.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="soft" id="articulos">
-      <div class="wrap">
-        <div class="kicker">Artículos, entrevistas y pensamiento</div>
-        <h2>Una línea editorial propia sobre ciudad, salud, clima y datos peatonales.</h2>
-        <p class="lead">Selección de artículos, entrevistas, tribunas y republicaciones vinculadas a movilidad activa, criminología urbana, acción climática, tecnología e impacto social.</p>
-
-        <div class="article-grid">
-          <article class="article">
-            <div class="meta">LinkedIn Newsletter</div>
-            <h3>Latidos Urbanos</h3>
-            <p>Newsletter sobre caminabilidad, salud urbana, datos peatonales, comercio local y planificación basada en evidencia.</p>
-            <a href="https://www.linkedin.com/company/snailstep/" target="_blank" rel="noopener">Ver en LinkedIn →</a>
-          </article>
-
-          <article class="article">
-            <div class="meta">Autorretrato de Una Mujer Cualquiera</div>
-            <h3>La inspiradora travesía desde la criminología a CEO tecnológica</h3>
-            <p>Entrevista sobre ciencia, tecnología, liderazgo, emprendimiento e impacto social desde una trayectoria no lineal.</p>
-            <a href="https://unamujercualquiera.es/empoderamiento/mujeres-en-ciencia-y-tecnologia-rompiendo-barreras/mujeres-de-ciencias-y-tecnologia-rompiendo-barreras-freyja/" target="_blank" rel="noopener">Leer entrevista →</a>
-          </article>
-
-          <article class="article">
-            <div class="meta">EFE Verde</div>
-            <h3>Cuando la ciudad es el agresor: género, miedo y movilidad urbana</h3>
-            <p>Tribuna sobre género, miedo, movilidad urbana y lectura criminológica del espacio público.</p>
-            <a href="https://efeverde.com/cuando-la-ciudad-es-el-agresor-genero-miedo-y-movilidad-urbana-por-freyja-perez-keller-criminologa/" target="_blank" rel="noopener">Leer tribuna →</a>
-          </article>
-
-          <article class="article">
-            <div class="meta">Teleradio América</div>
-            <h3>La ciudad como perpetradora: movilidad urbana, género y sensación de inseguridad</h3>
-            <p>Republicación internacional de la tribuna publicada por EFE Verde.</p>
-            <a href="https://teleradioamerica.com/2026/03/la-ciudad-como-perpetradora-movilidad-urbana-genero-y-sensacion-de-inseguridad-por-freyja-perez-keller-criminologa-%C2%B7-ceo-de-snailstep-efeverde/" target="_blank" rel="noopener">Ver republicación →</a>
-          </article>
-
-          <article class="article">
-            <div class="meta">EFE Verde</div>
-            <h3>Víctimas de la DANA y Embajadores del Pacto Climático de la UE</h3>
-            <p>Noticia vinculada a prevención, justicia climática, negacionismo, datos reales y acción pública ante eventos extremos.</p>
-            <a href="https://efeverde.com/victimas-cambio-climatico-valencia-dana-embajadores-pacto-clima-ue/" target="_blank" rel="noopener">Leer noticia →</a>
-          </article>
-
-          <article class="article">
-            <div class="meta">Libro de divulgación climática</div>
-            <h3>Cambio Climático para Torpes</h3>
-            <p>Libro de divulgación climática con enfoque accesible y práctico. Disponible para descarga directa.</p>
-            <a href="https://adta.es/wp-content/uploads/2025/07/CAMBIO_CLIMATICO_PARA_TORPES_1_2.pdf" target="_blank" rel="noopener" download>Descargar libro →</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="white" id="publicaciones">
-      <div class="wrap">
-        <div class="kicker">Publicaciones y evidencia</div>
-        <h2>Validación científica y referencias públicas.</h2>
-        <p class="lead">SnailStep cuenta con validación científica en el ámbito de movilidad activa, salud urbana y tecnología aplicada al comportamiento peatonal.</p>
-
-        <div class="publication">
-          <article class="pub-main">
-            <div class="kicker" style="color:#bdece7">Journal of Transport & Health · Elsevier</div>
-            <h3>Unlocking the power of SnailStep application</h3>
-            <p>Publicación científica sobre el impacto de SnailStep para incentivar la caminata y mejorar la salud en entornos urbanos.</p>
-            <br>
-            <p><strong>DOI:</strong> 10.1016/j.jth.2025.102001</p>
-            <br>
-            <a class="btn secondary" style="border-color:#fff;color:#fff" href="https://www.sciencedirect.com/science/article/abs/pii/S2214140525000210" target="_blank" rel="noopener">Ver en ScienceDirect</a>
-          </article>
-          <div class="pub-meta">
-            <div class="metric"><b>210</b><p>Usuarios analizados en el piloto de Zaragoza.</p></div>
-            <div class="metric"><b>+723</b><p>Incremento mensual estimado de pasos por usuario.</p></div>
-            <div class="metric"><b>2025</b><p>Publicación en Journal of Transport & Health.</p></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="eventos">
-      <div class="wrap">
-        <div class="kicker">Eventos y presencia pública</div>
-        <h2>Participación en espacios de innovación, liderazgo, movilidad y acción climática.</h2>
-        <p class="lead">Galería preparada para incorporar fotografías reales de eventos, conferencias y presencia institucional. Si subes las imágenes a GitHub, sustituyes cada bloque por una etiqueta &lt;img&gt;.</p>
-
-        <div class="gallery">
-          <article class="gallery-card">
-            <div class="gallery-img">Foto pendiente</div>
-            <div><h3>Liderazgo femenino en la era digital</h3><p>Mesa redonda y presencia institucional en Zaragoza.</p></div>
-          </article>
-          <article class="gallery-card">
-            <div class="gallery-img">Foto pendiente</div>
-            <div><h3>Innovación, tecnología y experiencia</h3><p>Participación en espacios sobre emprendimiento, ciencia y tecnología.</p></div>
-          </article>
-          <article class="gallery-card">
-            <div class="gallery-img">Foto pendiente</div>
-            <div><h3>Salud urbana y cambio climático</h3><p>Intervenciones vinculadas a movilidad activa, datos y acción climática.</p></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="white" id="contacto">
-      <div class="wrap">
-        <div class="kicker">Contacto</div>
-        <h2>Para medios, conferencias, alianzas y proyectos.</h2>
-        <p class="lead">Puedes contactar para entrevistas, participación en eventos, colaboraciones institucionales, proyectos de movilidad activa, salud urbana, clima y análisis de ciudad.</p>
-
-        <div class="contact-grid">
-          <aside class="contact-card">
-            <h3>Freyja Pérez Keller</h3>
-            <p>CEO & Fundadora de SnailStep · Criminóloga · Embajadora del Pacto Europeo por el Clima.</p>
-            <div class="socials">
-              <a href="https://www.linkedin.com/in/freyjaperez/" target="_blank" rel="noopener">LinkedIn personal</a>
-              <a href="https://www.linkedin.com/company/snailstep/" target="_blank" rel="noopener">LinkedIn SnailStep</a>
-              <a href="https://www.instagram.com/freyjasnailstep/" target="_blank" rel="noopener">Instagram</a>
-              <a href="https://www.snailstep.io" target="_blank" rel="noopener">Web SnailStep</a>
-              <a href="https://www.pacto-climatico.es/" target="_blank" rel="noopener">Pacto Climático Europeo · España</a>
-            </div>
-          </aside>
-
-          <form action="mailto:info@snailstep.io" method="post" enctype="text/plain">
-            <div>
-              <label for="name">Nombre</label>
-              <input id="name" name="Nombre" type="text" placeholder="Tu nombre" required>
-            </div>
-            <div>
-              <label for="email">Email</label>
-              <input id="email" name="Email" type="email" placeholder="tu@email.com" required>
-            </div>
-            <div>
-              <label for="subject">Motivo</label>
-              <input id="subject" name="Motivo" type="text" placeholder="Entrevista, evento, alianza, proyecto...">
-            </div>
-            <div>
-              <label for="message">Mensaje</label>
-              <textarea id="message" name="Mensaje" placeholder="Cuéntame brevemente qué necesitas"></textarea>
-            </div>
-            <button type="submit">Enviar mensaje</button>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <span>© Freyja Pérez Keller · SnailStep</span>
-      <span>Movilidad activa · Salud urbana · Criminología · Acción climática</span>
+<section id="perfil">
+  <div class="container">
+    <div class="kicker">Perfil profesional</div>
+    <h2>Una mirada multidisciplinar sobre ciudad, salud, clima y seguridad urbana.</h2>
+    <div class="cards profile-cards">
+      <article class="card"><small>CEO & Fundadora</small><h3>SnailStep</h3><p>Lidera una startup de impacto social que transforma la movilidad activa en datos útiles para ciudades, empresas y territorios.</p></article>
+      <article class="card"><small>Criminóloga</small><h3>Seguridad y comportamiento urbano</h3><p>Aporta una lectura específica sobre percepción de seguridad, vulnerabilidad, uso del espacio público y barreras que condicionan la vida cotidiana.</p></article>
+      <article class="card"><small>EU Climate Pact</small><h3>Embajadora del Pacto Climático</h3><p>Conecta movilidad activa, salud urbana y acción climática desde una visión práctica: caminar más, medir mejor y planificar ciudades más resilientes.</p></article>
     </div>
-  </footer>
+  </div>
+</section>
+
+<section id="vision">
+  <div class="container two-col">
+    <div>
+      <div class="kicker">Visión</div>
+      <h2>El peatón no puede seguir siendo el punto ciego de la ciudad.</h2>
+    </div>
+    <div>
+      <p class="text">Durante años las ciudades han medido el tráfico, el vehículo y la velocidad. Mi trabajo se centra en incorporar otra capa de inteligencia urbana: cómo se mueve realmente la ciudadanía, qué barreras encuentra, qué zonas evita, cómo percibe la seguridad del espacio público y cómo la movilidad cotidiana impacta en salud, economía local, clima y sostenibilidad.</p>
+      <p class="text" style="margin-top:18px">Desde SnailStep impulsamos una lectura más humana y accionable de la ciudad: datos, participación, criminología urbana y tecnología al servicio de decisiones públicas y empresariales más coherentes.</p>
+    </div>
+  </div>
+</section>
+
+<section id="snailstep">
+  <div class="container">
+    <div class="kicker">SnailStep</div>
+    <h2>Una startup de impacto social que convierte pasos en inteligencia urbana.</h2>
+    <p class="lead">SnailStep combina app, datos y procesos de cocreación para incentivar la movilidad activa, mejorar el bienestar y ayudar a ciudades, empresas y territorios a entender mejor sus flujos peatonales.</p>
+    <div class="cards">
+      <article class="card"><small>App</small><h3>Activación ciudadana</h3><p>Herramienta para incentivar hábitos activos, conectar a las personas con su entorno y generar datos útiles desde la movilidad cotidiana.</p></article>
+      <article class="card"><small>Datos</small><h3>Inteligencia urbana</h3><p>Lectura agregada y accionable de patrones peatonales para movilidad, salud pública, comercio local y sostenibilidad.</p></article>
+      <article class="card"><small>StepLabs</small><h3>Cocreación territorial</h3><p>Espacios de escucha y análisis en barrios, municipios y entornos piloto para transformar percepción ciudadana en decisiones.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="articulos">
+  <div class="container">
+    <div class="kicker">Artículos y pensamiento</div>
+    <h2>Una línea editorial propia sobre ciudad, salud, clima y datos peatonales.</h2>
+    <p class="lead">Esta sección recoge los contenidos que deben verse en la landing: artículos propios, entrevistas, tribunas, noticias y republicaciones ligadas a movilidad activa, criminología urbana, bienestar, género, clima, justicia climática y transformación territorial.</p>
+    <div class="resource-grid">
+      <article class="resource-card">
+        <div><small>Artículo propio</small><h3>Latidos Urbanos</h3><p>Serie editorial sobre caminabilidad, salud urbana, economía local, datos peatonales y decisiones públicas basadas en evidencia.</p><div class="resource-meta">LinkedIn · Freyja Pérez Keller</div></div>
+        <a class="resource-link" href="https://www.linkedin.com/in/freyjaperez/recent-activity/articles/" target="_blank" rel="noopener">Ver artículos</a>
+      </article>
+      <article class="resource-card">
+        <div><small>Entrevista</small><h3>Estar activo todos los días tiene recompensa</h3><p>Entrevista sobre el origen de SnailStep, el valor de caminar, la motivación cotidiana y el impacto en salud, bienestar y sostenibilidad.</p><div class="resource-meta">El Canal del Marketing · LinkedIn</div></div>
+        <a class="resource-link" href="https://es.linkedin.com/posts/freyjaperez_estar-activo-todos-los-d%C3%ADas-tiene-recompensa-activity-7053619154091687936-n3cd" target="_blank" rel="noopener">Ver entrevista</a>
+      </article>
+
+      <article class="resource-card featured-resource">
+        <div><small>Tribuna · EFE Verde</small><h3>Cuando la ciudad es el agresor: género, miedo y movilidad urbana</h3><p>Tribuna firmada como criminóloga, CEO de SnailStep y Embajadora del Pacto Climático de la UE. Refuerza una línea clave de la landing: la ciudad no es neutral; la movilidad, la seguridad, el clima y el género deben analizarse juntas.</p><div class="resource-meta">EFE Verde · 7 marzo 2026</div></div>
+        <a class="resource-link" href="https://efeverde.com/cuando-la-ciudad-es-el-agresor-genero-miedo-y-movilidad-urbana-por-freyja-perez-keller-criminologa/" target="_blank" rel="noopener">Ver tribuna</a>
+      </article>
+      <article class="resource-card">
+        <div><small>Republicación internacional</small><h3>La ciudad como perpetradora: movilidad urbana, género y sensación de inseguridad</h3><p>Republicación de la tribuna de EFE Verde en Teleradio América. Refuerza el alcance internacional de la pieza y consolida tu posicionamiento en criminología urbana, género, movilidad y justicia climática.</p><div class="resource-meta">Teleradio América · 7 marzo 2026</div></div>
+        <a class="resource-link" href="https://teleradioamerica.com/2026/03/la-ciudad-como-perpetradora-movilidad-urbana-genero-y-sensacion-de-inseguridad-por-freyja-perez-keller-criminologa-%C2%B7-ceo-de-snailstep-efeverde/" target="_blank" rel="noopener">Ver republicación</a>
+      </article>
+
+      <article class="resource-card featured-resource">
+        <div><small>Noticia · EFE Verde</small><h3>Víctimas de la DANA y Embajadores del Pacto Climático de la UE: el negacionismo mata</h3><p>Noticia sobre el acto del Día Europeo de las Víctimas del Cambio Climático en Torrent, Valencia, con participación del grupo de Embajadoras y Embajadores del Pacto por el Clima. Refuerza tu dimensión como Embajadora del Pacto Climático Europeo y tu discurso sobre prevención, datos reales, justicia climática y decisiones públicas.</p><div class="resource-meta">EFE Verde · 15 julio 2025</div></div>
+        <a class="resource-link" href="https://efeverde.com/victimas-cambio-climatico-valencia-dana-embajadores-pacto-clima-ue/" target="_blank" rel="noopener">Ver noticia</a>
+      </article>
+      <article class="resource-card featured-resource">
+        <div><small>Libro de divulgación · Clima</small><h3>Cambio Climático para Torpes</h3><p>Libro de divulgación climática elaborado en colaboración con Forever Green, OK Planet Sevilla y SnailStep, con apoyo del Comité Mundial de Implementación y Seguimiento de los ODS. Refuerza tu perfil como Embajadora del Pacto Europeo por el Clima y tu línea de trabajo en sensibilización climática, ciudades, salud y acción cotidiana.</p><div class="resource-meta">ADTA · 24 julio 2025 · PDF descargable</div></div>
+        <div class="resource-actions">
+          <a class="resource-link primary-download" href="https://adta.es/wp-content/uploads/2025/07/CAMBIO_CLIMATICO_PARA_TORPES_1_2.pdf" download="Cambio_Climatico_para_Torpes.pdf" rel="noopener">Descargar libro</a>
+          <a class="resource-link secondary-link" href="https://adta.es/cambio-climatico-para-torpes-un-libro-de-divulgacion/" target="_blank" rel="noopener">Ver referencia</a>
+        </div>
+      </article>
+      <article class="resource-card featured-resource">
+        <div><small>Entrevista · Ciencia y tecnología</small><h3>La inspiradora travesía desde la criminología a CEO tecnológica</h3><p>Entrevista en Autorretrato de Una Mujer Cualquiera sobre criminología, emprendimiento tecnológico, STEM, barreras de género, salud, bienestar, sostenibilidad y el nacimiento de SnailStep.</p><div class="resource-meta">Una Mujer Cualquiera · 12 noviembre 2023</div></div>
+        <a class="resource-link" href="https://unamujercualquiera.es/empoderamiento/mujeres-en-ciencia-y-tecnologia-rompiendo-barreras/mujeres-de-ciencias-y-tecnologia-rompiendo-barreras-freyja/" target="_blank" rel="noopener">Ver entrevista</a>
+      </article>
+      <article class="resource-card">
+        <div><small>Perfil profesional</small><h3>CEO de SnailStep</h3><p>Perfil público que resume la trayectoria como fundadora, la visión 360 de SnailStep y la aplicación de tecnología al servicio de personas, ciudades y empresas.</p><div class="resource-meta">Al Andalus Innovation</div></div>
+        <a class="resource-link" href="https://alandalusinnovation.com/perfil/freyja-perez-keller/" target="_blank" rel="noopener">Ver perfil</a>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="publicaciones">
+  <div class="container">
+    <div class="kicker">Publicaciones y evidencia</div>
+    <h2>La web también debe mostrar la validación científica y las referencias públicas.</h2>
+    <p class="lead">Aquí se incorpora la publicación académica sobre SnailStep y referencias externas útiles para medios, eventos, alianzas e instituciones.</p>
+    <div class="featured-publication">
+      <div>
+        <div class="kicker">Journal of Transport & Health · Elsevier</div>
+        <h3>Unlocking the power of SnailStep application</h3>
+        <p>Artículo publicado en Journal of Transport & Health, volumen 41, marzo de 2025. Evalúa SnailStep como aplicación para promover movilidad activa, salud urbana y patrones de caminata en Zaragoza.</p>
+        <p style="margin-top:16px">DOI: <a href="https://doi.org/10.1016/j.jth.2025.102001" target="_blank" rel="noopener">10.1016/j.jth.2025.102001</a></p>
+      </div>
+      <div class="featured-list">
+        <div class="featured-item"><strong>2025</strong><span>Publicación en Journal of Transport & Health</span></div>
+        <div class="featured-item"><strong>+25</strong><span>Incremento asociado en pasos diarios por usuario según el resumen del artículo</span></div>
+        <div class="featured-item"><strong>723</strong><span>Pasos mensuales adicionales reportados en los highlights del estudio</span></div>
+        <div class="featured-item"><strong>Zaragoza</strong><span>Caso de estudio urbano durante restricciones de movilidad por COVID-19</span></div>
+      </div>
+    </div>
+    <div class="resource-grid">
+      <article class="resource-card">
+        <div><small>ScienceDirect</small><h3>Artículo académico</h3><p>Ficha oficial de Elsevier con título, autores, resumen, DOI y highlights de la publicación.</p><div class="resource-meta">Journal of Transport & Health · Vol. 41</div></div>
+        <a class="resource-link" href="https://www.sciencedirect.com/science/article/abs/pii/S2214140525000210" target="_blank" rel="noopener">Ver publicación</a>
+      </article>
+      <article class="resource-card">
+        <div><small>TRID</small><h3>Referencia bibliográfica</h3><p>Registro del Transportation Research Board con resumen y datos bibliográficos de la publicación científica sobre SnailStep.</p><div class="resource-meta">TRB · Transportation Research</div></div>
+        <a class="resource-link" href="https://trid.trb.org/View/2506445" target="_blank" rel="noopener">Ver registro</a>
+      </article>
+      <article class="resource-card">
+        <div><small>SnailStep</small><h3>Web corporativa</h3><p>Referencia principal para conocer la empresa, su enfoque de movilidad activa, bienestar, datos urbanos y soluciones para ciudades y organizaciones.</p><div class="resource-meta">snailstep.io</div></div>
+        <a class="resource-link" href="https://www.snailstep.io/" target="_blank" rel="noopener">Ver web</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="galeria">
+  <div class="container">
+    <div class="gallery-intro">
+      <div>
+        <div class="kicker">Galería</div>
+        <h2>Eventos, medios y presencia pública.</h2>
+      </div>
+      <p>Diseño sobrio y preparado para incorporar fotografías reales. Sube las imágenes a <strong>assets/gallery/</strong> con los nombres indicados y se cargarán automáticamente.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <article class="gallery-card">
+        <div class="photo-frame"><img src="assets/gallery/liderazgo-aljaferia.jpg" alt="Freyja Pérez Keller en evento de liderazgo femenino en la Aljafería" onerror="this.style.display='none'"><div class="photo-fallback">Foto pendiente<br>liderazgo-aljaferia.jpg</div></div>
+        <div class="gallery-body"><span>Zaragoza · Aljafería</span><h3>Liderazgo femenino en la era digital</h3><p>Mesa y participación pública vinculada a liderazgo, tecnología y emprendimiento.</p><a href="https://www.linkedin.com/posts/freyjaperez_casadetodos-liderazgo-mujeresemprendedoras-activity-7189896430868709378-_Xe8" target="_blank" rel="noopener">Ver publicación</a></div>
+      </article>
+      <article class="gallery-card">
+        <div class="photo-frame"><img src="assets/gallery/talent-senior-stem.jpg" alt="Evento Talent Senior STEM con participación de SnailStep" onerror="this.style.display='none'"><div class="photo-fallback">Foto pendiente<br>talent-senior-stem.jpg</div></div>
+        <div class="gallery-body"><span>Talento · STEM</span><h3>Innovación, tecnología y experiencia</h3><p>Presencia en espacios de conversación sobre talento, digitalización y nuevas trayectorias profesionales.</p><a href="https://www.linkedin.com/posts/snailstep_talentosenior-stem-activity-7131173919654326273-m3z7" target="_blank" rel="noopener">Ver publicación</a></div>
+      </article>
+      <article class="gallery-card">
+        <div class="photo-frame"><img src="assets/gallery/pit-stop-snailstep.jpg" alt="Freyja Pérez Keller en espacio Pit Stop vinculado a SnailStep" onerror="this.style.display='none'"><div class="photo-fallback">Foto pendiente<br>pit-stop-snailstep.jpg</div></div>
+        <div class="gallery-body"><span>SnailStep · Ecosistema</span><h3>Presencia en espacios de innovación</h3><p>Imagen de marca y participación en entornos relacionados con emprendimiento, movilidad y tecnología.</p><a href="https://www.linkedin.com/posts/snailstep_tu-inspiras-activity-7312406305581809664-yMJG" target="_blank" rel="noopener">Ver publicación</a></div>
+      </article>
+      <article class="gallery-card">
+        <div class="photo-frame"><img src="assets/gallery/zaragoza-startup-fest.jpg" alt="Cartel de SnailStep en Zaragoza Startup Fest" onerror="this.style.display='none'"><div class="photo-fallback">Foto pendiente<br>zaragoza-startup-fest.jpg</div></div>
+        <div class="gallery-body"><span>Startup · Zaragoza</span><h3>Zaragoza Startup Fest</h3><p>Participación de SnailStep como startup tecnológica orientada a caminar, conectar e impulsar ciudad.</p><a href="https://www.linkedin.com/posts/snailstep_snailstep-tecnologia-evento-activity-7115284819894255616-ujHw" target="_blank" rel="noopener">Ver publicación</a></div>
+      </article>
+      <article class="gallery-card">
+        <div class="photo-frame"><img src="assets/gallery/alhambra-venture.jpg" alt="SnailStep en Alhambra Venture" onerror="this.style.display='none'"><div class="photo-fallback">Foto pendiente<br>alhambra-venture.jpg</div></div>
+        <div class="gallery-body"><span>Inversión · Startup</span><h3>Alhambra Venture</h3><p>Presencia de SnailStep en ecosistemas de innovación, inversión y escalabilidad.</p><a href="https://alhambraventure.com/startup/snailstep/" target="_blank" rel="noopener">Ver ficha</a></div>
+      </article>
+      <article class="gallery-card">
+        <div class="photo-frame"><img src="assets/gallery/clima-salud-urbana.jpg" alt="Freyja Pérez Keller como embajadora del Pacto Climático de la UE" onerror="this.style.display='none'"><div class="photo-fallback">Foto pendiente<br>clima-salud-urbana.jpg</div></div>
+        <div class="gallery-body"><span>Clima · Ciudad</span><h3>Salud urbana y cambio climático</h3><p>Línea de pensamiento sobre ciudad, movilidad activa, clima y bienestar.</p><a href="https://www.linkedin.com/pulse/la-primavera-que-respira-alergias-cambio-clim%C3%A1tico-y-salud-larena-rzlje" target="_blank" rel="noopener">Ver referencia</a></div>
+      </article>
+    </div>
+    <div class="note">Para que aparezcan las fotos: crea una carpeta <strong>assets/gallery/</strong> en GitHub y sube las imágenes con estos nombres exactos. Mientras tanto, la galería queda visible, limpia y sin romper el diseño.</div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="container contact-box">
+    <div>
+      <div class="kicker">Contacto</div>
+      <h2>Para medios, conferencias, alianzas y proyectos.</h2>
+      <p class="text">Puedes contactar para entrevistas, participación en eventos, colaboraciones institucionales, proyectos de movilidad activa, salud urbana o innovación territorial.</p>
+      <div class="socials">
+        <a class="social" href="https://www.linkedin.com/in/freyjaperez/" target="_blank" rel="noopener">LinkedIn personal<span>Freyja Pérez Keller</span></a>
+        <a class="social" href="https://www.linkedin.com/company/snailstep/" target="_blank" rel="noopener">LinkedIn SnailStep<span>Empresa</span></a>
+        <a class="social" href="https://www.instagram.com/freyjasnailstep/" target="_blank" rel="noopener">Instagram<span>@freyjasnailstep</span></a>
+        <a class="social" href="https://www.snailstep.io/" target="_blank" rel="noopener">Web SnailStep<span>snailstep.io</span></a>
+        <a class="social" href="https://mybluestep.com/" target="_blank" rel="noopener">BlueStep<span>línea marítima</span></a>
+      </div>
+    </div>
+    <div>
+      <form action="mailto:snailstep.contacto@gmail.com" method="post" enctype="text/plain">
+        <input type="text" name="nombre" placeholder="Nombre" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="text" name="asunto" placeholder="Asunto">
+        <textarea name="mensaje" placeholder="Mensaje" required></textarea>
+        <button class="btn btn-primary" type="submit">Enviar mensaje</button>
+      </form>
+      <p class="form-note">El formulario abre tu cliente de correo. En GitHub Pages es la opción más simple sin backend.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© Freyja Pérez Keller · SnailStep</span>
+    <span>Criminología urbana · Pacto Climático UE · Movilidad activa · Datos peatonales</span>
+  </div>
+</footer>
 </body>
 </html>
